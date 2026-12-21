@@ -111,6 +111,8 @@ with t1:
     c1.metric('最划算品項', best.common_name, f'划算指數 {best.cheap_index:.2f}', delta_color='off')
     c2.metric('漲價預警品項數', int(view.alert.sum()), help='預測 7 天後漲幅可能超過 40% 的品項')
     c3.metric('平均預測漲跌', f'{view.pred_chg.mean() * 100:+.1f}%')
+    _names = '、'.join(view[view.alert].common_name)
+    st.markdown(f'**漲價預警品項:** {_names if _names else "目前沒有"}')
     st.markdown('**划算指數 = 預測價 ÷ 近一年平均價**,小於 1 代表比平常便宜;表格由最划算排起。')
     show = pd.DataFrame({
         '品項': view.common_name, '類別': view.category,
